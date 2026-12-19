@@ -29,9 +29,11 @@ Signals (month end *t*) -- **momentum_12_1**: return from *t*-12 to *t*-1. **rev
 
 Portfolio -- Long the top 20% and short the bottom 20% by signal, equal-weighted, rebalanced monthly. 
 
-Returns (month end *t*) --  The portfolio formed at *t* earns the *t* → *t*+1 return. Transaction costs = turnover × cost (default 10 bps). 
+Returns (month end *t*) --  The portfolio formed at *t* earns the *t* → *t*+1 return. Transaction costs = turnover × cost (default 10 bps). note this is to avoid look-ahead bias by using signals from the past with the results scored in the *future*.
 
 Baselines --  An equal-weight portfolio of the whole universe, and SPY. 
+
+Factor regressions -- Net strategy returns regressed on CAPM, FF3, Carhart 4, FF5 and FF5+momentum factors (Kenneth French data library), with Newey-West t-stats, for full / in-sample / holdout periods. Long-only baselines use excess returns over the T-bill rate. Output: `results/factor_regressions.csv`
 
 Metrics are: annualized return, volatility, Sharpe ratio, max drawdown, return t-stat, average monthly turnover, and the information coefficient (Spearman rank correlation of the signal with next-month returns) with its t-stat.
 
@@ -43,7 +45,10 @@ Metrics are: annualized return, volatility, Sharpe ratio, max drawdown, return t
 
 ## Note: 
 
-- **Survivorship bias:** `universe.txt` is a list of companies that exist *today*. Firms that failed or were delisted are missing, which tends to flatter long-only results. A point-in-time index membership list would fix this.
+- **Survivorship bias:** `universe.txt` is a list of companies that exist today. run with `--universe sp500_pit` to use point-in-time S&P membership instead.
+
+this makes it so a stock is eligible only in months it was both actually in the index (results go to `results/sp500_pit/`). however there still is the issue that Yahoo has no prices for many companies that were later acquired or went under. For now, this is still a solid fix.
+
 - **Sharpe uses a 0% risk-free rate.**
 
 ## Results

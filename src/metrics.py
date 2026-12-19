@@ -38,7 +38,8 @@ def t_stat(x: pd.Series) -> float:
 
 
 def summarize(r: pd.Series, turnover: pd.Series | None = None, ic: pd.Series | None = None) -> dict:
-    out = { """take all helper functions and return as a dict """
+    """take all helper functions and return as a dict """
+    out = { 
         "months": int(r.count()),
         "ann_return": annual_return(r),
         "ann_vol": annual_vol(r),
